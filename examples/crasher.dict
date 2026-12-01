@@ -1,0 +1,4 @@
+# tokens for native_crasher.py
+"BUG"
+"LOOP"
+"ASAN"
