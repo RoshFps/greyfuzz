@@ -1,0 +1,3 @@
+# greyfuzz runs on the Python standard library only.
+# Optional, for the test runner if you prefer it:
+# pytest>=8
