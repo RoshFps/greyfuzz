@@ -1,4 +1,4 @@
-# greyfuzz
+# greyfuzz - a coursework project
 
 greyfuzz is a fuzzer you can use from a window. It feeds a program lots of strange inputs, keeps the ones that reach new code, and saves the ones that make it crash or hang. It runs on plain Python, so there's no Docker to set up.
 
