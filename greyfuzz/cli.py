@@ -51,7 +51,7 @@ def _target_from_args(a):
     if a.demo:
         return targets.demo(a.demo)
     if a.py:
-        return targets.python_function(a.py, a.expected or "")
+        return targets.python_function(a.py, a.expected or "", trace=a.trace)
     if a.cmd:
         return targets.command(a.cmd, timeout=a.timeout)
     raise SystemExit("choose a target with --demo, --cmd or --py")
@@ -63,6 +63,8 @@ def _add_target_args(p):
     g.add_argument("--cmd", help='program to fuzz, e.g. "tcc -o out.exe -" (stdin) or "xmllint @@" (file)')
     g.add_argument("--py", help="Python function to fuzz: path/to/file.py:function")
     g.add_argument("--expected", help="comma separated exception names that mean 'input rejected' (with --py)")
+    g.add_argument("--trace", action="append", default=[],
+                   help="extra file or folder to collect coverage from (with --py, repeatable)")
     g.add_argument("--timeout", type=float, default=5.0, help="seconds before a run counts as a hang (with --cmd)")
 
 
