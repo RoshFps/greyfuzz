@@ -1,4 +1,4 @@
-"""Desktop GUI (Tkinter, part of the Python standard library)."""
+"""Desktop window for greyfuzz, built with Tkinter from the standard library."""
 
 from __future__ import annotations
 

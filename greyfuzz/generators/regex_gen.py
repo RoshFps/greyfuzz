@@ -1,4 +1,4 @@
-"""Generator for regular expressions, matching the ``xmlRegexpCompile`` harness of assignment 07."""
+"""Generates regular expressions, for fuzzing regex compilers such as libxml2 xmlRegexpCompile."""
 
 from __future__ import annotations
 

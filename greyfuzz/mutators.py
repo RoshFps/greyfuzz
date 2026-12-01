@@ -49,7 +49,7 @@ class Mutator:
         self.tokens = list(tokens)
         self.max_len = max_len
 
-    # -- single operators -------------------------------------------------
+    # -- single operators ---------------------------------------------------
     def bit_flip(self, b: bytearray) -> None:
         if b:
             i = self.r.randrange(len(b))
