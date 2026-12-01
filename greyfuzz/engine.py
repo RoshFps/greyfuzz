@@ -111,9 +111,9 @@ class Fuzzer:
                 self.edges |= new
             return len(new)
         if not self.cfg.coverage_guided:
-            # Baseline behaviour of the original fuzzer: keep a random share of inputs.
+            # Feedback is off: keep a random share of inputs, like the original fuzzer did.
             return 1 if self.r.random() < 0.12 else 0
-        # Black box targets have no coverage. Use observable behaviour instead:
+        # Black box targets have no coverage data, so look at what they did instead:
         # exit status plus the shape of the error output (digits removed so line
         # numbers do not make every message unique).
         key = (out.kind, out.returncode, _DIGITS.sub(b"#", out.stderr[:160]))

@@ -1,4 +1,4 @@
-"""Input generators. Each takes a ``random.Random`` and returns ``bytes``."""
+"""Input generators. Each one takes a random.Random and returns bytes."""
 
 from __future__ import annotations
 
