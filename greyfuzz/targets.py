@@ -39,8 +39,29 @@ def split_command(cmdline: str) -> list[str]:
     return shlex.split(cmdline)
 
 
-def python_function(spec: str, expected_names: str = "", line_budget: int = 50_000) -> PythonTarget:
-    """``spec`` is ``path/to/file.py:function``. The function receives ``bytes``."""
+def trace_files(paths) -> list[str]:
+    """Expand files and folders into the .py files whose lines should be traced."""
+    out = []
+    for p in paths or []:
+        p = os.path.abspath(p)
+        if os.path.isdir(p):
+            for root, _dirs, files in os.walk(p):
+                out += [os.path.join(root, f) for f in files if f.endswith(".py")]
+        elif os.path.isfile(p):
+            out.append(p)
+        else:
+            raise ValueError(f"trace path not found: {p}")
+    return out
+
+
+def python_function(spec: str, expected_names: str = "", line_budget: int = 50_000,
+                    trace: list | None = None) -> PythonTarget:
+    """``spec`` is ``path/to/file.py:function``. The function receives ``bytes``.
+
+    ``trace`` lists extra files or folders to collect coverage from, for when
+    the function calls into a library (for example a parser package). Without
+    it only the target file itself gives feedback.
+    """
     path, sep, func_name = spec.rpartition(":")
     if not sep or not path or not func_name:
         raise ValueError("use the form path/to/module.py:function")
@@ -62,4 +83,4 @@ def python_function(spec: str, expected_names: str = "", line_budget: int = 50_0
             raise ValueError(f"{name} is not an exception class")
         expected.append(exc)
     return PythonTarget(func, name=f"py:{os.path.basename(path)}:{func_name}", expected=tuple(expected),
-                        trace_files=[path], line_budget=line_budget)
+                        trace_files=[path, *trace_files(trace)], line_budget=line_budget)
